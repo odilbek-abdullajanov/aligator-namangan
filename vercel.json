@@ -1,7 +1,4 @@
 {
-  "framework": null,
-  "buildCommand": "node project/static-build.cjs",
-  "outputDirectory": "dist",
   "trailingSlash": false,
   "rewrites": [
     { "source": "/admin", "destination": "/index.html" },
