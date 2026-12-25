@@ -8,3 +8,8 @@ node_modules/
 *password*.txt
 *.key
 *.pem
+dist/
+project/build/
+project/*.png
+project/public/images/*-*-*-*-*.webp
+project/public/images/*.png

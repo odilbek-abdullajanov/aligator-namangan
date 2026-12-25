@@ -1,0 +1,21 @@
+{
+  "name": "aligator",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.cjs",
+  "scripts": {
+    "test": "node test.cjs && node payment-test.cjs && node stock-test.cjs",
+    "start": "node server.cjs",
+    "build": "node static-build.cjs",
+    "test:demo": "npm run build && node demo-test.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/manrope": "^5.3.2",
+    "playwright": "^1.56.1",
+    "sharp": "^0.35.6"
+  }
+}
