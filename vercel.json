@@ -1,14 +1,47 @@
 {
   "version": 2,
   "builds": [
-    { "src": "index.html", "use": "@vercel/static" },
-    { "src": "*.js", "use": "@vercel/static" },
-    { "src": "style.css", "use": "@vercel/static" },
-    { "src": "*.woff2", "use": "@vercel/static" },
-    { "src": "images/*.webp", "use": "@vercel/static" },
-    { "src": "OFL.txt", "use": "@vercel/static" }
+    {
+      "src": "index.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "*.js",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "style.css",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "*.woff2",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "images/*.webp",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "OFL.txt",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "admin/index.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "shop/index.html",
+      "use": "@vercel/static"
+    }
   ],
   "routes": [
-    { "src": "/(admin|shop)/?", "dest": "/index.html" }
+    {
+      "src": "/admin",
+      "dest": "/admin/index.html"
+    },
+    {
+      "src": "/shop",
+      "dest": "/shop/index.html"
+    }
   ]
 }
