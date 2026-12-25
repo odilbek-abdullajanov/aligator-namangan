@@ -404,7 +404,7 @@ function store() {
       { threshold: 0.12 },
     );
     document
-      .querySelectorAll("#collection article,#studio,.landing footer")
+      .querySelectorAll("#collection article,#studio")
       .forEach((el) => observer.observe(el));
     document.documentElement.classList.add("motion");
   }

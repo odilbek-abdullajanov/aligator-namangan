@@ -871,8 +871,7 @@ fieldset {
 @media (prefers-reduced-motion: no-preference) {
   .motion #collection article,
   .motion #studio .model > div,
-  .motion #studio .kit,
-  .motion .landing footer {
+  .motion #studio .kit {
     opacity: 0;
     transform: translateY(45px);
     transition:
@@ -881,8 +880,7 @@ fieldset {
   }
   .motion #collection article.entered,
   .motion #studio.entered .model > div,
-  .motion #studio.entered .kit,
-  .motion .landing footer.entered {
+  .motion #studio.entered .kit {
     opacity: 1;
     transform: none;
   }
