@@ -147,7 +147,7 @@ if (!state.gallery) {
             admin &&
               typeof b.receipt === "string" &&
               /^[0-9a-f-]{36}$/.test(b.receipt) &&
-              ["cash", "card"].includes(b.payment),
+              ["cash", "card", "mixed"].includes(b.payment),
           );
           const existing = s.orders.find((o) => o.receipt === b.receipt);
           if (existing) return json({ id: existing.id });
@@ -205,6 +205,33 @@ if (!state.gallery) {
           delivery,
           address: delivery ? b.address.trim() : "",
         };
+        if (pos) {
+          o.subtotal = o.total;
+          o.discount = b.discount ?? 0;
+          check(
+            Number.isSafeInteger(o.discount) &&
+              o.discount >= 0 &&
+              o.discount < o.total,
+          );
+          o.total -= o.discount;
+          o.card =
+            payment === "card" ? o.total : payment === "cash" ? 0 : b.card;
+          check(
+            Number.isSafeInteger(o.card) &&
+              (payment !== "mixed" || (o.card > 0 && o.card < o.total)),
+          );
+          o.cash = o.total - o.card;
+          o.received = b.received ?? o.cash;
+          check(
+            Number.isSafeInteger(o.received) &&
+              o.received >= o.cash &&
+              (o.cash > 0 || o.received === 0),
+          );
+          o.change = o.received - o.cash;
+          o.cashier = String(b.cashier || "")
+            .trim()
+            .slice(0, 40);
+        }
         check(o.total === b.total);
         stock(s, o, -1);
         s.orders.unshift(o);
@@ -757,12 +784,7 @@ async function syncInventory() {
     ({ products, orders, pay, gallery, clickReady, revision, barcodes } = data);
     if (admin) {
       if (orders && tab === 4) {
-        const term = $("#scan").value,
-          focused = document.activeElement === $("#scan");
-        dashboard();
-        $("#scan").value = term;
         renderRegister();
-        if (focused) $("#scan").focus();
         return;
       }
       const focus = document.activeElement.matches(".tools input")

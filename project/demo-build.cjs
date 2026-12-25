@@ -32,7 +32,7 @@ let app=read('public/app.js').replace(/async function api[\s\S]*?(?=async functi
 .replace('<form onsubmit="place(event)">','<p>${t("Sinov rejimi. Haqiqiy ma’lumot kiritmang.|Демо. Не вводите личные данные.")}</p><form onsubmit="place(event)">')
 .replace('ALIGATOR &nbsp; /','ALIGATOR DEMO &nbsp; /')
 const assets={}
-for(const name of ['index.html','app.js','admin.js','register.js','style.css','font.woff2','ru.woff2',...Array.from({length:9},(_,i)=>'images/'+i+'.webp'),...Array.from({length:9},(_,i)=>'images/new'+i+'.webp'),'images/h0.webp','images/h1.webp','images/h2.webp']){
+for(const name of ['index.html','images/lion.webp','app.js','admin.js','register.js','style.css','font.woff2','ru.woff2',...Array.from({length:9},(_,i)=>'images/'+i+'.webp'),...Array.from({length:9},(_,i)=>'images/new'+i+'.webp'),'images/h0.webp','images/h1.webp','images/h2.webp']){
  let data=fs.readFileSync('public/'+name)
  if(name==='app.js')data=Buffer.from(app)
  if(name==='admin.js')data=Buffer.from(read('public/admin.js').replace('Savdo markazi|Управление','Kassa va ombor · Demo|Управление · Демо').replace("api('logout',{}).then(()=>location.reload())","location.href='/'"))

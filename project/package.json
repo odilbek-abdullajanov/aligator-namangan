@@ -4,7 +4,7 @@
   "description": "",
   "main": "server.cjs",
   "scripts": {
-    "test": "node test.cjs && node payment-test.cjs && node stock-test.cjs",
+    "test": "node test.cjs && node payment-test.cjs && node stock-test.cjs && node receipt-test.cjs",
     "start": "node server.cjs",
     "build": "node static-build.cjs",
     "test:demo": "npm run build && node demo-test.cjs"

@@ -26,7 +26,7 @@ async function login(e) {
   reload();
 }
 function dashboard() {
-  main.className = "admin";
+  main.className = orders && tab === 4 ? "admin register" : "admin";
   main.innerHTML =
     "<header>" +
     brand +
@@ -108,7 +108,7 @@ function list() {
               .join(
                 " ",
               )}</div>${money(x.price)}${btn(t("Tahrirlash|Изменить"), "edit(" + x.id + ")", "selected")}</div>`
-          : `<div class="row"><div><strong>#${x.id} · ${esc(x.name)}</strong><br><a href="tel:${x.phone}">${x.phone}</a><br>${new Date(x.date).toLocaleString("ru")}<br><strong>${x.delivery ? t("Yetkazish|Доставка") : t("Olib ketish|Самовывоз")}</strong>${x.delivery ? "<br>" + esc(x.address) : ""}</div><div>${x.lines.map((l) => esc(t(l.n)) + " · " + l.size + " × " + l.qty).join("<br>")}</div><div>${money(x.total)}<br>${x.online ? (x.payment === "click" ? "Click" : "Payme") + (x.paid ? " ✓" : " …") : t("Olishda to‘lash|При получении")}</div><b>${t(statuses[x.status])}</b>${x.status < 3 ? (!x.online || x.paid ? btn(t(statuses[x.status + 1]) + " →", "statusTo(" + x.id + "," + (x.status + 1) + ")", "selected") : "") + (!x.tx ? btn(t("Bekor qilish|Отменить"), "statusTo(" + x.id + ",4)") : "") : ""}</div>`,
+          : `<div class="row"><div><strong>#${x.id} · ${esc(x.name)}</strong><br><a href="tel:${x.phone}">${x.phone}</a><br>${new Date(x.date).toLocaleString("ru")}<br><strong>${x.delivery ? t("Yetkazish|Доставка") : t("Olib ketish|Самовывоз")}</strong>${x.delivery ? "<br>" + esc(x.address) : ""}</div><div>${x.lines.map((l) => esc(t(l.n)) + " · " + l.size + " × " + l.qty).join("<br>")}</div><div>${money(x.total)}<br>${x.online ? (x.payment === "click" ? "Click" : "Payme") + (x.paid ? " ✓" : " …") : t("Olishda to‘lash|При получении")}</div><b>${t(statuses[x.status])}</b>${x.status === 3 ? receiptButton(x) : ""}${x.status < 3 ? (!x.online || x.paid ? btn(t(statuses[x.status + 1]) + " →", "statusTo(" + x.id + "," + (x.status + 1) + ")", "selected") : "") + (!x.tx ? btn(t("Bekor qilish|Отменить"), "statusTo(" + x.id + ",4)") : "") : ""}</div>`,
       )
       .join("") || "<center>" + t(empty) + "</center>";
 }

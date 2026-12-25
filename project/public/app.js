@@ -532,12 +532,7 @@ async function syncInventory() {
     ({ products, orders, pay, gallery, clickReady, revision, barcodes } = data);
     if (admin) {
       if (orders && tab === 4) {
-        const term = $("#scan").value,
-          focused = document.activeElement === $("#scan");
-        dashboard();
-        $("#scan").value = term;
         renderRegister();
-        if (focused) $("#scan").focus();
         return;
       }
       const focus = document.activeElement.matches(".tools input")

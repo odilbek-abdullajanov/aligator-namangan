@@ -70,7 +70,7 @@ const base = "http://127.0.0.1:4393";
       "0",
       "1",
     ]);
-    await p.click("#list .row button");
+    await p.click('#list .row button:has-text("Bekor qilish")');
     await p.waitForSelector('#list .row:has-text("Bekor qilingan")');
     assert.equal(await count(), 1);
     assert.equal((await post("void-sale", { id: sale.id })).status(), 400);

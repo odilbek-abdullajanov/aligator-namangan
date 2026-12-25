@@ -23,3 +23,9 @@ Admin paneldagi Yangi kolleksiya bo‘limida har bir kartochka uchun rang, tarti
 3. Saytdan kelgan buyurtmani faqat Buyurtmalar orqali topshiring. Kassada takror kiritmang. Band dona avvaldan erkin qoldiqdan ayrilgan. Bekor qilinganda qaytadi.
 4. Hisobotdagi Bugun filtri Toshkent vaqti bo‘yicha savdolarni tanlaydi. Qoldiq har doim joriy. Eski savdolarda topshirish sanasi yozilmagan bo‘lsa, buyurtma yaratilgan sana ishlatiladi.
 5. Faol oynalar o‘zgarishlarni har 4 soniyada tekshiradi. Tashqi kassa dasturi mustaqil ishlasa, undagi savdo bu yerga avtomatik kelmaydi.
+
+## Savdo cheki va kassa
+
+Kassa bo‘limida F2 tugmasi orqali kod qidiruviga o‘ting yoki mahsulot o‘lchamini tanlang. Kassir nomi shu brauzerda eslab qolinadi. Saqlangan savatlar faqat shu oynada saqlanadi va tovarni band qilmaydi. Chegirma so‘mda kiritiladi. Aralash to‘lovda terminalga tushgan summani kiriting. Naqd maydonini bo‘sh qoldirsangiz, aniq summa olingan deb hisoblanadi.
+
+To‘lovni olgach sotuvni tasdiqlang. Chek tugmasi orqali to‘liq chekni yoki tanlangan mahsulot qatorini chop eting. Printer sozlamasida ham 58 yoki 80 mm qog‘ozni tanlang, masshtabni 100% qiling va brauzer sarlavhalarini o‘chiring. Avtomatik chop etish savdodan keyin brauzerning bosma oynasini ochadi. Cheklar bo‘limidan qayta bosish qoldiqni o‘zgartirmaydi. Terminal alohida ishlaydi. Chek fiskal tizimga yuborilmaydi.
