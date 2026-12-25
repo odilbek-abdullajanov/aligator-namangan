@@ -1,0 +1,7 @@
+{
+ "framework":null,
+ "installCommand":"node --version",
+ "buildCommand":"node static-build.cjs",
+ "outputDirectory":"build/site",
+ "rewrites":[{"source":"/admin","destination":"/index.html"},{"source":"/shop","destination":"/index.html"}]
+}
