@@ -1,0 +1,10 @@
+.env*
+.netlify/
+.vercel/
+node_modules/
+*.db*
+*access*.json
+*access*.html
+*password*.txt
+*.key
+*.pem
