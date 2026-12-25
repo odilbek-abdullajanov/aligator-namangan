@@ -539,7 +539,7 @@ function search() {
       rows(products) +
       "</div>",
   );
-  $("input[type=search]").focus();
+  $("dialog input[type=search]").focus();
 }
 function size(p) {
   return sizes[p.id] ?? Object.keys(p.stock).find((k) => p.stock[k]);
@@ -613,6 +613,20 @@ function piece(i) {
     `<label><input type="checkbox" ${included[i] ? "checked" : ""} onchange="togglePiece(${i})">${esc(t(p.n))}</label>${included[i] ? select(p) : ""}<span>${money(p.price)}</span>${btn(icon("bag"), "add([" + p.id + "])", "single", t("Alohida savatga qo‘shish|Добавить отдельно"))}`;
   updateTotal();
 }
+function syncStudio() {
+  if (shop || admin) return;
+  let ready = true;
+  look.forEach((id, i) => {
+    const p = products[id];
+    if (!p) return;
+    const available = !!p.stock[size(p)];
+    const single = $("#piece" + i + " .single");
+    if (single) single.disabled = !available;
+    if (included[i] && !available) ready = false;
+  });
+  const action = $("#subtotal button");
+  if (action) action.disabled = !ready;
+}
 function updateTotal() {
   let ids = look.filter((id, i) => included[i] && products[id]);
   $("#subtotal").innerHTML =
@@ -626,6 +640,7 @@ function updateTotal() {
           "primary",
         )
       : "");
+  syncStudio();
 }
 function togglePiece(i) {
   included[i] = !included[i];
@@ -659,10 +674,13 @@ function add(ids) {
 }
 function change(i, d) {
   let l = bag[i];
-  l.qty = Math.min(products[l.id].stock[l.size], l.qty + d);
+  if (d > 0 && l.qty >= products[l.id].stock[l.size]) return;
+  l.qty += d;
   if (!l.qty) bag.splice(i, 1);
   cart();
 }
+const unavailable = (l) =>
+  !products[l.id]?.stock[l.size] || products[l.id].stock[l.size] < l.qty;
 const amount = () => sum(bag.map((l) => products[l.id].price * l.qty));
 function cart() {
   localStorage.bag = JSON.stringify(bag);
@@ -684,6 +702,11 @@ function cart() {
                 l.size +
                 "<br>" +
                 money(p.price * l.qty) +
+                (unavailable(l)
+                  ? "<br><b>" +
+                    t("Qoldiq yetarli emas|Недостаточно товара") +
+                    "</b>"
+                  : "") +
                 "</div>" +
                 btn("−", "change(" + i + ",-1)") +
                 l.qty +
@@ -700,6 +723,13 @@ function cart() {
           btn(t("Buyurtma berish|Оформить заказ"), "checkout()", "primary")
         : t(empty)),
   );
+  if (bag.length) {
+    $("dialog .primary").disabled = bag.some(unavailable);
+    document.querySelectorAll("dialog .row").forEach((row, i) => {
+      const l = bag[i];
+      row.lastElementChild.disabled = l.qty >= products[l.id].stock[l.size];
+    });
+  }
 }
 function checkout() {
   modal(
@@ -749,6 +779,7 @@ async function place(e) {
     );
     await refresh();
     sizes = {};
+    catalog(cat);
     studio();
   } finally {
     e.submitter.disabled = false;
@@ -760,6 +791,7 @@ window.addEventListener("DOMContentLoaded", () =>
 );
 
 function syncBuy() {
+  syncStudio();
   if (detailId === undefined || !panel.open) return;
   const p = products[detailId],
     b = $("dialog .primary");
@@ -798,6 +830,14 @@ async function syncInventory() {
     } else {
       catalog(cat);
       if (!shop) studio();
+      if (panel.open && $("dialog form [name=customer]")) {
+        const button = $("dialog form button.primary");
+        button.disabled = bag.some(unavailable);
+        button.textContent = button.disabled
+          ? t("Qoldiqni tekshiring|Проверьте остаток")
+          : t("Tasdiqlash|Подтвердить") + " · " + money(amount());
+        return;
+      }
       if (panel.open && detailId !== undefined) detail(detailId, true);
       else if (panel.open && $("dialog .row") && !$("#saved") && !$("#results"))
         cart();
