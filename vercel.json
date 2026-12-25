@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "*.js", "use": "@vercel/static" },
+    { "src": "style.css", "use": "@vercel/static" },
+    { "src": "*.woff2", "use": "@vercel/static" },
+    { "src": "images/*.webp", "use": "@vercel/static" },
+    { "src": "OFL.txt", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/(admin|shop)/?", "dest": "/index.html" }
+  ]
+}
