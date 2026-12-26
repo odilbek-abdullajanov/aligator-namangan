@@ -1939,5 +1939,10 @@ dialog .row > div > b {
     top: min(0px, 50svh - 340px);
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  #campaign #hero {
+    height: 100svh;
+  }
+}
 
 .demoNote{background:#28211b;color:#fff;font-size:12px;text-align:center;padding:5px;letter-spacing:.1em}.demoNote a{text-decoration:underline}#hero{height:calc(100svh - 27px)}

@@ -1939,3 +1939,8 @@ dialog .row > div > b {
     top: min(0px, 50svh - 340px);
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  #campaign #hero {
+    height: 100svh;
+  }
+}
