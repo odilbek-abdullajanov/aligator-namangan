@@ -887,23 +887,6 @@ fieldset {
   .motion #studio .kit {
     --delay: 0.16s;
   }
-  @supports (animation-timeline: view()) {
-    #hero .display {
-      animation:
-        appear 0.65s ease-out,
-        drift linear both;
-      animation-timeline: auto, view();
-      animation-range:
-        normal,
-        exit 0% exit 100%;
-    }
-    @keyframes drift {
-      to {
-        translate: 0 12%;
-        scale: 1.08;
-      }
-    }
-  }
 }
 @media (max-width: 1000px) {
   .shop .grid {
@@ -1796,6 +1779,164 @@ dialog .row > div > b {
 @media (min-width: 761px) and (max-aspect-ratio: 1/1) {
   .landing #hero {
     height: clamp(700px, 100vw, 100svh);
+  }
+}
+
+#campaign::after {
+  content: "";
+  display: block;
+  height: 108svh;
+}
+#campaign #hero {
+  position: sticky;
+  top: 0;
+}
+#banner .display {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(4%) scale(0.985);
+  animation: none;
+}
+#banner .display.current {
+  opacity: 1;
+  transform: none;
+}
+#banner h1 span {
+  display: inline-block;
+}
+#banner .primary {
+  gap: 14px;
+}
+#banner .primary svg:last-child {
+  margin-left: 18px;
+}
+#banner .primary svg:first-child {
+  width: 19px;
+}
+.skipLooks,
+.quickShop,
+.quickShop a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.skipLooks {
+  position: absolute;
+  bottom: 5%;
+  left: calc(7% + 325px);
+  width: 44px;
+  height: 44px;
+  border: 1px solid #211c1966;
+  border-radius: 50%;
+}
+.quickShop {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 5;
+  background: #241e19;
+  border-radius: 40px;
+  box-shadow: 0 4px 16px #241e1936;
+  color: white;
+  font-size: 14px;
+}
+.quickShop[hidden] {
+  display: none;
+}
+.quickShop a {
+  padding: 0 18px;
+  gap: 10px;
+  min-height: 46px;
+}
+.quickShop a + a {
+  padding: 0 13px;
+  border-left: 1px solid #fff4;
+}
+.quickShop svg {
+  width: 18px;
+}
+.quickShop a + a svg {
+  transform: rotate(180deg);
+}
+@media (max-width: 760px) {
+  .skipLooks {
+    width: 36px;
+    height: 36px;
+    left: 5%;
+    bottom: calc(6% + 192px);
+  }
+  #banner .primary {
+    gap: 9px;
+  }
+  #banner .primary svg:last-child {
+    margin-left: 4px;
+  }
+  .quickShop {
+    font-size: 13px;
+  }
+  .quickShop a {
+    min-height: 42px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @property --bg {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #d6bda5;
+  }
+  @property --lit {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #fff5e7;
+  }
+  @property --shade {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #a08972;
+  }
+  #hero {
+    transition:
+      --bg 0.48s,
+      --lit 0.48s,
+      --shade 0.48s;
+  }
+  #banner .display {
+    transition:
+      opacity 0.44s ease,
+      transform 0.6s ease;
+  }
+  .pager i:after {
+    transition: transform 0.35s;
+  }
+  .quickShop {
+    animation: fade 0.25s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #campaign::after {
+    height: 0;
+  }
+  #campaign #hero {
+    position: relative;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 920px) {
+  .pager {
+    gap: 12px;
+  }
+  .pager i {
+    width: 64px;
+  }
+  .skipLooks {
+    left: calc(7% + 255px);
+  }
+}
+@media (max-height: 600px) and (prefers-reduced-motion: no-preference) {
+  #campaign #hero {
+    top: min(0px, 50svh - 340px);
   }
 }
 

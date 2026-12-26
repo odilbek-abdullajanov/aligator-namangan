@@ -160,6 +160,56 @@ const { chromium } = require("playwright");
       await p.evaluate(() => edit(0));
       await check("edit");
     }
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+    await p.goto(url);
+    await p.waitForSelector("#banner .current");
+    for (const [width, height] of [
+      [793, 810],
+      [390, 844],
+      [1440, 900],
+      [820, 420],
+    ]) {
+      await p.setViewportSize({ width, height });
+      const overlap = await p.evaluate(() => {
+        const a = document.querySelector(".pager").getBoundingClientRect(),
+          b = document.querySelector(".skipLooks").getBoundingClientRect();
+        return (
+          a.left < b.right &&
+          a.right > b.left &&
+          a.top < b.bottom &&
+          a.bottom > b.top
+        );
+      });
+      if (overlap) issues.add("Pager overlap " + width);
+      for (const step of [0, 1, 2, 1, 0]) {
+        await p.evaluate(
+          (i) =>
+            window.scrollTo({
+              top: i
+                ? document.querySelector("#campaign").offsetTop +
+                  innerHeight * 0.45 * i
+                : 0,
+              behavior: "instant",
+            }),
+          step,
+        );
+        await p.waitForSelector("#hero.s" + step);
+      }
+      if (height > 600) {
+        await p.click("#banner .pager button:last-child");
+        await p.waitForSelector("#hero.s1");
+        await p.click(".skipLooks");
+        await p.waitForSelector(".quickShop:not([hidden])");
+        await p.waitForTimeout(850);
+        await p.click(".quickShop a:last-child");
+        await p.waitForFunction(() => scrollY === 0);
+      }
+    }
+    await p.evaluate(() =>
+      document.querySelector("#studio").scrollIntoView({ behavior: "instant" }),
+    );
+    await p.click(".quickShop a:first-child");
+    await p.waitForURL("**/shop");
     console.log([...issues].join("\n") || "All layout checks passed");
     if (issues.size) process.exitCode = 1;
   } finally {

@@ -376,7 +376,8 @@ function header() {
 const shop = location.pathname.startsWith("/shop");
 function store() {
   main.className = shop ? "shop" : "landing";
-  const home = `<section id="hero"><header></header><div id="banner"></div></section>
+  const home = `<div id="campaign"><section id="hero"><header></header><div id="banner"></div></section></div>
+ <div class="quickShop" hidden><a href="/shop">${icon("bag")}${t("Do‘konga o‘tish|В магазин")}</a><a href="#" aria-label="${t("Yuqoriga qaytish|Наверх")}">${icon("down")}</a></div>
  <section id="collection"><div class="bar"><h2>${t("Yangi kolleksiya|Новая коллекция")}</h2><a href="/shop">${t("Do‘konga o‘tish|В магазин")} ${icon("right")}</a></div><div class="grid"></div></section>
  <section id="studio"></section>`;
   const market = `<header></header><section id="catalog"><div class="bar"><h2>${t("Do‘kon|Магазин")}</h2><nav></nav></div>
@@ -389,7 +390,7 @@ function store() {
     <div><small>${t("ALOQA|КОНТАКТЫ")}</small><a href="tel:+998950500555">+998 95 050 05 55</a><br><a href="tel:+998991447272">+998 99 144 72 72</a></div>
     <div><small>${t("IJTIMOIY TARMOQLAR|СОЦСЕТИ")}</small><a href="https://instagram.com/aligator_namangan">Instagram ↗</a><br><a href="https://t.me/aligator_namangan">Telegram ↗</a></div></div></footer>`;
   header();
-  if (!shop) banner(0);
+  if (!shop) setupCampaign();
   catalog(-1);
   studio();
   if (!shop) {
@@ -412,12 +413,71 @@ function store() {
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 const colors = ["#593522", "#1f344b", "#e8d7ba"];
-function banner(i) {
-  slide = (i + 3) % 3;
-  let h = $("#hero");
-  h.className = "s" + slide;
+const looks = ["shokolad|шоколад", "to‘q ko‘k|индиго", "qaymoq|крем"];
+function setupCampaign() {
+  const track = $("#campaign"),
+    hero = $("#hero"),
+    dock = $(".quickShop");
   $("#banner").innerHTML =
-    `<img class="display" alt="Aligator" src="images/h${slide}.webp"><div class="copy"><small>ALIGATOR DEMO &nbsp; / &nbsp; ${t("YANGI KOLLEKSIYA|НОВАЯ КОЛЛЕКЦИЯ")}</small><h1>${t("Boshdan<br>oyoq<br>|С головы<br>до пят<br>")}${t(["shokolad|шоколад", "to‘q ko‘k|индиго", "qaymoq|крем"][slide])}</h1><a class="primary" href="/shop">${t("Kolleksiyani ko‘rish|Смотреть коллекцию")}${icon("right")}</a></div><div class="swatches">${swatches(slide, "banner")}</div><div class="pager">${btn(icon("left"), "banner(slide-1)", "", "Previous")}<b>0${slide + 1}</b><i style="--x:${slide * 100}%"></i>03 ${btn(icon("right"), "banner(slide+1)", "", "Next")}</div>`;
+    `${looks.map((name, i) => `<img class="display" src="/images/h${i}.webp" alt="${t(name)}" fetchpriority="${i ? "auto" : "high"}">`).join("")}
+ <div class="copy"><small>ALIGATOR DEMO &nbsp; / &nbsp; ${t("YANGI KOLLEKSIYA|НОВАЯ КОЛЛЕКЦИЯ")}</small>
+ <h1>${t("Boshdan<br>oyoq<br>|С головы<br>до пят<br>")}<span></span></h1>
+ <a class="primary" href="/shop">${icon("bag")}${t("Do‘konga o‘tish|В магазин")}${icon("right")}</a></div>
+ <div class="swatches">${swatches(0, "banner")}</div>
+ <div class="pager">${btn(icon("left"), "banner(slide-1)", "", t("Oldingi|Назад"))}<b></b><i></i>03 ${btn(icon("right"), "banner(slide+1)", "", t("Keyingi|Далее"))}</div>
+ <a class="skipLooks" href="#collection" aria-label="${t("Kolleksiyaga o‘tish|К коллекции")}">${icon("down")}</a>`;
+  paintLook(0);
+  function sync() {
+    const box = track.getBoundingClientRect(),
+      distance = box.height - hero.offsetHeight;
+    if (distance > 1) {
+      const progress = Math.max(0, Math.min(1, -box.top / distance));
+      const index = Math.min(2, Math.floor(progress * 3));
+      if (index !== slide) paintLook(index);
+    }
+    dock.hidden = $("#banner .primary").getBoundingClientRect().bottom > 0;
+  }
+  window.addEventListener("scroll", sync, { passive: true });
+  window.addEventListener("resize", sync);
+  window.addEventListener("pageshow", sync);
+  sync();
+}
+function paintLook(i) {
+  slide = i;
+  $("#hero").className = "s" + i;
+  document.querySelectorAll("#banner .display").forEach((img, n) => {
+    img.classList.toggle("current", i === n);
+    img.setAttribute("aria-hidden", i !== n);
+  });
+  const word = $("#banner h1 span");
+  word.textContent = t(looks[i]);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    word.animate(
+      [
+        { opacity: 0, transform: "translateY(8px)" },
+        { opacity: 1, transform: "none" },
+      ],
+      { duration: 360, easing: "ease-out" },
+    );
+  $("#banner .pager b").textContent = "0" + (i + 1);
+  $("#banner .pager i").style.setProperty("--x", i * 100 + "%");
+  document.querySelectorAll("#banner .swatches button").forEach((button, n) => {
+    button.classList.toggle("active", i === n);
+    button.setAttribute("aria-pressed", i === n);
+    button.setAttribute("aria-label", t(looks[n]));
+  });
+}
+function banner(i) {
+  const index = (i + 3) % 3;
+  const box = $("#campaign").getBoundingClientRect();
+  const range = box.height - $("#hero").offsetHeight;
+  if (range > 1 && index !== slide) {
+    window.scrollTo({
+      top: index === 0 ? 0 : scrollY + box.top + (range * (index + 0.45)) / 3,
+      behavior: "instant",
+    });
+  }
+  paintLook(index);
 }
 const swatches = (v, fn) =>
   colors
