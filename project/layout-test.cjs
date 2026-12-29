@@ -124,14 +124,14 @@ const { chromium } = require("playwright");
           getComputedStyle(node).opacity
         );
       }, ms);
-      assert.equal(await intro.evaluate(el => getComputedStyle(el).animationDuration), "2.5s");
+      assert.equal(await intro.evaluate(el => getComputedStyle(el).animationDuration), "3s");
       assert.deepEqual(await frame(550), ["1", "0"]);
       const rect = await intro.locator("span").boundingBox();
       assert.ok(rect.width < Math.min(width * 0.5, 350));
       assert.ok(Math.abs(rect.x + rect.width / 2 - width / 2) < 1);
-      assert.deepEqual(await frame(1125), ["0", "0"]);
+      assert.deepEqual(await frame(1350), ["0", "0"]);
       assert.ok((await intro.locator("span").boundingBox()).y > rect.y);
-      assert.deepEqual(await frame(1700), ["0", "1"]);
+      assert.deepEqual(await frame(2040), ["0", "1"]);
       const lineRect = await intro.locator("em").boundingBox();
       assert.ok(lineRect.width < width);
       assert.ok(Math.abs(lineRect.x + lineRect.width / 2 - width / 2) < 1);
