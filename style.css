@@ -1953,41 +1953,31 @@ dialog .row > div > b {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: radial-gradient(ellipse at center, #30241c, #1c1511 82%);
-  color: #f7e8d4;
-  animation: introExit 550ms 1.35s ease-in-out forwards;
+  background: radial-gradient(ellipse at 50% 48%, #30231b 0%, #201813 54%, #18120f);
+  color: #ebd2b4;
+  animation: introExit 480ms 1.19s ease-in-out forwards;
 }
 #brandIntro span {
-  font:
-    normal clamp(30px, 9.6vw, 124px)/1.2 Georgia,
-    serif;
-  letter-spacing: 0.105em;
-  padding-left: 0.105em;
-  background: linear-gradient(110deg, #e9d3ba 37%, #fffaf1 50%, #e9d3ba 63%);
-  background-size: 260% 100%;
-  background-clip: text;
-  color: transparent;
-  animation: introType 1.72s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  display: flex;
+  gap: .16em;
+  font: normal clamp(22px, 5.9vw, 52px)/1.25 Georgia, serif;
+  animation: wordDissolve 400ms 1.12s ease-in both;
 }
-@keyframes introType {
-  0% {
-    opacity: 0;
-    transform: translateY(0.14em) scale(0.94);
-    letter-spacing: 0.025em;
-    background-position: 100% 50%;
-  }
-  40% {
-    opacity: 1;
-    transform: none;
-  }
-  78% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    letter-spacing: 0.145em;
-    background-position: 0% 50%;
-  }
+#brandIntro i {
+  font-style: normal;
+  animation:
+    letterOpen 500ms cubic-bezier(.17,.8,.25,1) calc(55ms + var(--wave)*63ms) both,
+    goldLight 360ms ease-in-out calc(480ms + var(--order)*62ms);
+}
+@keyframes letterOpen {
+  from { opacity: 0; filter: blur(.12em); transform: translateY(.24em); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+@keyframes goldLight {
+  50% { color: #fff7e6; text-shadow: 0 0 .36em #ffdc9966; }
+}
+@keyframes wordDissolve {
+  to { opacity: 0; transform: translateY(-.08em); filter: blur(3px); }
 }
 @keyframes introExit {
   to {

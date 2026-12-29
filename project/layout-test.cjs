@@ -118,7 +118,7 @@ const { chromium } = require("playwright");
       await p.waitForTimeout(750);
       const rect = await intro.locator("span").boundingBox();
       assert.ok(
-        rect.width < width && Math.abs(rect.x + rect.width / 2 - width / 2) < 1,
+        rect.width < Math.min(width * 0.5, 350) && Math.abs(rect.x + rect.width / 2 - width / 2) < 1,
       );
       if (process.env.SHOTS)
         await sharp(await p.screenshot())

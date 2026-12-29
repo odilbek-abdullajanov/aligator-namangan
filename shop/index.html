@@ -22,7 +22,15 @@
         const intro = document.createElement("div");
         intro.id = "brandIntro";
         intro.setAttribute("aria-hidden", "true");
-        intro.innerHTML = "<span>ALIGATOR</span>";
+        const word = document.createElement("span");
+        Array.from("ALIGATOR").forEach((letter, index) => {
+          const glyph = document.createElement("i");
+          glyph.textContent = letter;
+          glyph.style.setProperty("--wave", Math.floor(Math.abs(index - 3.5)));
+          glyph.style.setProperty("--order", index);
+          word.append(glyph);
+        });
+        intro.append(word);
         document.body.append(intro);
 
         const events = new AbortController();
