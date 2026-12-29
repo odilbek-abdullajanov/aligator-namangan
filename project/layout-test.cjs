@@ -115,10 +115,16 @@ const { chromium } = require("playwright");
       await p.goto(url, { waitUntil: "domcontentloaded" });
       const intro = p.locator("#brandIntro");
       await intro.waitFor({ state: "visible", timeout: 3000 });
-      await p.waitForTimeout(750);
+      await p.waitForTimeout(1000);
+      assert.equal(await intro.evaluate(el => getComputedStyle(el).animationDuration), "1.9s");
+      assert.equal(await intro.locator("span").evaluate(el => getComputedStyle(el).filter), "none");
+      const lineRect = await intro.locator("em").boundingBox();
+      assert.ok(lineRect.width < width);
       const rect = await intro.locator("span").boundingBox();
       assert.ok(
-        rect.width < Math.min(width * 0.5, 350) && Math.abs(rect.x + rect.width / 2 - width / 2) < 1,
+        rect.y + rect.height <= lineRect.y &&
+          rect.width < Math.min(width * 0.5, 350) &&
+          Math.abs(rect.x + rect.width / 2 - width / 2) < 1,
       );
       if (process.env.SHOTS)
         await sharp(await p.screenshot())

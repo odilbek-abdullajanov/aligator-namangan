@@ -1953,34 +1953,113 @@ dialog .row > div > b {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 48%, #30231b 0%, #201813 54%, #18120f);
-  color: #ebd2b4;
-  animation: introExit 480ms 1.19s ease-in-out forwards;
+  isolation: isolate;
+  color: #f3dfc5;
+  background: radial-gradient(ellipse at 48% 50%, #32251e, #17120f 78%);
+  animation: unveil var(--duration) both;
+}
+#brandIntro::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  z-index: -1;
+  background: linear-gradient(
+    118deg,
+    transparent 31%,
+    #ffe0b708 42%,
+    #f6c98f13 48%,
+    transparent 51% 53%,
+    #f7cb9020 54%,
+    transparent 65%
+  );
+  filter: blur(24px);
+  animation: softLight var(--duration) ease-in-out both;
+}
+#brandIntro em,
+#brandIntro span {
+  grid-area: 1/1;
+  white-space: nowrap;
+}
+#brandIntro em {
+  font:
+    italic clamp(16px, 4vw, 23px)/1.4 Georgia,
+    serif;
+  color: #f5e9dc;
+  animation: openingLine var(--duration) both;
 }
 #brandIntro span {
-  display: flex;
-  gap: .16em;
-  font: normal clamp(22px, 5.9vw, 52px)/1.25 Georgia, serif;
-  animation: wordDissolve 400ms 1.12s ease-in both;
+  font:
+    normal clamp(22px, 5.9vw, 49px)/1.4 Georgia,
+    serif;
+  letter-spacing: 0.15em;
+  padding-left: 0.15em;
+  animation: showName var(--duration) both;
 }
-#brandIntro i {
-  font-style: normal;
-  animation:
-    letterOpen 500ms cubic-bezier(.17,.8,.25,1) calc(55ms + var(--wave)*63ms) both,
-    goldLight 360ms ease-in-out calc(480ms + var(--order)*62ms);
+@keyframes openingLine {
+  0% {
+    opacity: 0;
+    transform: translateY(0.48em);
+    filter: blur(5px);
+  }
+  15% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  43%,
+  74% {
+    opacity: 1;
+    transform: translateY(1.38em);
+    filter: none;
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: translateY(1.35em);
+    filter: blur(3px);
+  }
 }
-@keyframes letterOpen {
-  from { opacity: 0; filter: blur(.12em); transform: translateY(.24em); }
-  to { opacity: 1; filter: blur(0); transform: none; }
+@keyframes showName {
+  0%,
+  22% {
+    opacity: 0;
+    clip-path: inset(100% 0 0);
+    transform: translateY(0.18em);
+  }
+  48%,
+  78% {
+    opacity: 1;
+    clip-path: inset(0);
+    transform: translateY(-0.46em);
+    filter: none;
+  }
+  93%,
+  100% {
+    opacity: 0;
+    clip-path: inset(0);
+    transform: translateY(-0.56em);
+    filter: blur(3px);
+  }
 }
-@keyframes goldLight {
-  50% { color: #fff7e6; text-shadow: 0 0 .36em #ffdc9966; }
-}
-@keyframes wordDissolve {
-  to { opacity: 0; transform: translateY(-.08em); filter: blur(3px); }
-}
-@keyframes introExit {
+@keyframes softLight {
+  from {
+    transform: translateX(-40%);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
   to {
+    transform: translateX(40%);
+    opacity: 0;
+  }
+}
+@keyframes unveil {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
     opacity: 0;
     visibility: hidden;
   }
@@ -1988,11 +2067,6 @@ dialog .row > div > b {
 @media (prefers-reduced-motion: reduce) {
   #brandIntro {
     display: none;
-  }
-}
-@media (forced-colors: active) {
-  #brandIntro span {
-    color: CanvasText;
   }
 }
 

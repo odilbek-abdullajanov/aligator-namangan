@@ -22,15 +22,15 @@
         const intro = document.createElement("div");
         intro.id = "brandIntro";
         intro.setAttribute("aria-hidden", "true");
+        const duration = 1900;
+        intro.style.setProperty("--duration", duration + "ms");
+        const line = document.createElement("em");
+        line.textContent = localStorage.lang === "1"
+          ? "Всё начинается с вас"
+          : "Hammasi sizdan boshlanadi";
         const word = document.createElement("span");
-        Array.from("ALIGATOR").forEach((letter, index) => {
-          const glyph = document.createElement("i");
-          glyph.textContent = letter;
-          glyph.style.setProperty("--wave", Math.floor(Math.abs(index - 3.5)));
-          glyph.style.setProperty("--order", index);
-          word.append(glyph);
-        });
-        intro.append(word);
+        word.textContent = "ALIGATOR";
+        intro.append(line, word);
         document.body.append(intro);
 
         const events = new AbortController();
@@ -43,9 +43,9 @@
           window.addEventListener(event, finishIntro, opts);
         }
         intro.addEventListener("animationend", (event) => {
-          if (event.target === intro) finishIntro();
+          if (event.target === intro && event.animationName === "unveil") finishIntro();
         }, { signal: events.signal });
-        setTimeout(finishIntro, 2800);
+        setTimeout(finishIntro, duration + 700);
       }
     </script>
     <main></main>
