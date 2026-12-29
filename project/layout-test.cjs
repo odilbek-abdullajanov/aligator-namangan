@@ -115,22 +115,32 @@ const { chromium } = require("playwright");
       await p.goto(url, { waitUntil: "domcontentloaded" });
       const intro = p.locator("#brandIntro");
       await intro.waitFor({ state: "visible", timeout: 3000 });
-      await p.waitForTimeout(1450);
+      const frame = (ms) => intro.evaluate((el, time) => {
+        for (const animation of el.getAnimations({ subtree: true })) {
+          animation.pause();
+          animation.currentTime = time;
+        }
+        return [el.querySelector("span"), el.querySelector("em")].map(node =>
+          getComputedStyle(node).opacity
+        );
+      }, ms);
       assert.equal(await intro.evaluate(el => getComputedStyle(el).animationDuration), "2.5s");
-      assert.equal(await intro.locator("span").evaluate(el => getComputedStyle(el).filter), "none");
+      assert.deepEqual(await frame(550), ["1", "0"]);
+      const rect = await intro.locator("span").boundingBox();
+      assert.ok(rect.width < Math.min(width * 0.5, 350));
+      assert.ok(Math.abs(rect.x + rect.width / 2 - width / 2) < 1);
+      assert.deepEqual(await frame(1125), ["0", "0"]);
+      assert.ok((await intro.locator("span").boundingBox()).y > rect.y);
+      assert.deepEqual(await frame(1700), ["0", "1"]);
       const lineRect = await intro.locator("em").boundingBox();
       assert.ok(lineRect.width < width);
-      const rect = await intro.locator("span").boundingBox();
-      assert.ok(
-        rect.y + rect.height <= lineRect.y &&
-          rect.width < Math.min(width * 0.5, 350) &&
-          Math.abs(rect.x + rect.width / 2 - width / 2) < 1,
-      );
+      assert.ok(Math.abs(lineRect.x + lineRect.width / 2 - width / 2) < 1);
       if (process.env.SHOTS)
         await sharp(await p.screenshot())
           .resize({ width: Math.min(width, 700) })
           .png()
           .toFile("build/intro" + width + ".png");
+      await intro.evaluate(el => el.getAnimations({ subtree: true }).forEach(a => a.play()));
       await intro.waitFor({ state: "detached", timeout: 3000 });
       await p.waitForSelector("#banner .current");
     }

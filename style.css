@@ -1995,49 +1995,44 @@ dialog .row > div > b {
   padding-left: 0.15em;
   animation: showName var(--duration) both;
 }
-@keyframes openingLine {
-  0% {
-    opacity: 0;
-    transform: translateY(0.48em);
-    filter: blur(5px);
-  }
-  15% {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-  43%,
-  74% {
-    opacity: 1;
-    transform: translateY(1.38em);
-    filter: none;
-  }
-  92%,
-  100% {
-    opacity: 0;
-    transform: translateY(1.35em);
-    filter: blur(3px);
-  }
-}
 @keyframes showName {
-  0%,
-  22% {
+  0% {
     opacity: 0;
     clip-path: inset(100% 0 0);
     transform: translateY(0.18em);
   }
-  48%,
-  78% {
+  14%,
+  31% {
     opacity: 1;
     clip-path: inset(0);
-    transform: translateY(-0.46em);
+    transform: none;
     filter: none;
   }
-  93%,
+  45%,
   100% {
     opacity: 0;
     clip-path: inset(0);
-    transform: translateY(-0.56em);
+    transform: translateY(0.64em);
+    filter: blur(3px);
+  }
+}
+@keyframes openingLine {
+  0%,
+  45% {
+    opacity: 0;
+    transform: translateY(-0.46em);
+    filter: blur(3px);
+  }
+  58%,
+  83% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: translateY(0.25em);
     filter: blur(3px);
   }
 }
