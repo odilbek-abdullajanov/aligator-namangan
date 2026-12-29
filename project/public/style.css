@@ -1961,19 +1961,15 @@ dialog .row > div > b {
 #brandIntro::before {
   content: "";
   position: absolute;
-  inset: -30%;
+  inset: 0;
   z-index: -1;
-  background: linear-gradient(
-    118deg,
-    transparent 31%,
-    #ffe0b708 42%,
-    #f6c98f13 48%,
-    transparent 51% 53%,
-    #f7cb9020 54%,
-    transparent 65%
+  background: radial-gradient(
+    ellipse at center,
+    #ba80535c,
+    #99603629 38%,
+    transparent 70%
   );
-  filter: blur(24px);
-  animation: softLight var(--duration) ease-in-out both;
+  animation: ambientGlow var(--duration) ease-out both;
 }
 #brandIntro em,
 #brandIntro span {
@@ -2036,17 +2032,20 @@ dialog .row > div > b {
     filter: blur(3px);
   }
 }
-@keyframes softLight {
-  from {
-    transform: translateX(-40%);
+@keyframes ambientGlow {
+  0% {
     opacity: 0;
+    transform: scale(0.55);
   }
-  45% {
-    opacity: 1;
+  35% {
+    opacity: 0.85;
   }
-  to {
-    transform: translateX(40%);
+  72% {
+    opacity: 0.62;
+  }
+  100% {
     opacity: 0;
+    transform: scale(1.65);
   }
 }
 @keyframes unveil {
