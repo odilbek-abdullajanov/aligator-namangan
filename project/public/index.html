@@ -6,6 +6,40 @@
   /><title>ALIGATOR — Namangan</title
   ><link rel="stylesheet" href="/style.css" />
   <body>
+    <script>
+      if (
+        location.pathname === "/" &&
+        !location.hash &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        performance.getEntriesByType("navigation")[0]?.type !== "back_forward"
+      ) {
+        const preload = document.createElement("link");
+        preload.rel = "preload";
+        preload.as = "image";
+        preload.href = "/images/h0.webp";
+        document.head.append(preload);
+
+        const intro = document.createElement("div");
+        intro.id = "brandIntro";
+        intro.setAttribute("aria-hidden", "true");
+        intro.innerHTML = "<span>ALIGATOR</span>";
+        document.body.append(intro);
+
+        const events = new AbortController();
+        function finishIntro() {
+          events.abort();
+          intro.remove();
+        }
+        const opts = { signal: events.signal, once: true };
+        for (const event of ["pointerdown", "keydown", "wheel", "pagehide"]) {
+          window.addEventListener(event, finishIntro, opts);
+        }
+        intro.addEventListener("animationend", (event) => {
+          if (event.target === intro) finishIntro();
+        }, { signal: events.signal });
+        setTimeout(finishIntro, 2800);
+      }
+    </script>
     <main></main>
     <dialog id="panel"></dialog>
     <script src="/app.js"></script>

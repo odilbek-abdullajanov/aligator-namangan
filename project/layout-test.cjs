@@ -106,6 +106,32 @@ const { chromium } = require("playwright");
         }
       }
     }
+    const assert = require("node:assert/strict");
+    await p.goto(url);
+    assert.equal(await p.locator("#brandIntro").count(), 0);
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+    for (const width of [375, 1440]) {
+      await p.setViewportSize({ width, height: 820 });
+      await p.goto(url, { waitUntil: "domcontentloaded" });
+      const intro = p.locator("#brandIntro");
+      await intro.waitFor({ state: "visible", timeout: 3000 });
+      await p.waitForTimeout(750);
+      const rect = await intro.locator("span").boundingBox();
+      assert.ok(
+        rect.width < width && Math.abs(rect.x + rect.width / 2 - width / 2) < 1,
+      );
+      if (process.env.SHOTS)
+        await sharp(await p.screenshot())
+          .resize({ width: Math.min(width, 700) })
+          .png()
+          .toFile("build/intro" + width + ".png");
+      await intro.waitFor({ state: "detached", timeout: 3000 });
+      await p.waitForSelector("#banner .current");
+    }
+    await p.reload({ waitUntil: "domcontentloaded" });
+    await p.keyboard.press("Escape");
+    assert.equal(await p.locator("#brandIntro").count(), 0);
+    await p.emulateMedia({ reducedMotion: "reduce" });
     for (const lang of [0, 1]) {
       await p.goto(url);
       await p.evaluate((l) => {
@@ -163,6 +189,7 @@ const { chromium } = require("playwright");
     await p.emulateMedia({ reducedMotion: "no-preference" });
     await p.goto(url);
     await p.waitForSelector("#banner .current");
+    await p.waitForSelector("#brandIntro", { state: "detached" });
     for (const [width, height] of [
       [793, 810],
       [390, 844],
